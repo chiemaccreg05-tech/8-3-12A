@@ -1,0 +1,96 @@
+canvas {
+  position: absolute;
+  left:0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,.2);
+}
+
+/* Falling messages */
+.falling-container {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 10;
+}
+
+.falling-message {
+  position: absolute;
+  left: 50%;
+  /* center based with percent left set from JS */
+  transform: translateX(-50%) translateY(-10vh);
+  font-family: 'Protest Revolution', system-ui, sans-serif;
+  font-size: 18px; /* smaller text per request */
+  color: #ff4d8a; /* pink text */
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  text-shadow: 0 6px 18px rgba(255,77,138,0.12), 0 0 8px rgba(255,77,138,0.12);
+  opacity: 0;
+  transform-origin: center;
+  animation: fallDown 4200ms linear forwards;
+  max-width: 95vw;
+  text-align: center;
+}
+
+/* Music overlay / play button shown if autoplay is blocked */
+/* music removed (user requested) */
+
+/* Floating hearts */
+.floating-heart {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  font-size: 26px;
+  color: #ff567a;
+  filter: drop-shadow(0 6px 12px rgba(255,86,126,0.2));
+  opacity: 0;
+  pointer-events: none;
+  animation: floatHeart 3800ms linear forwards;
+}
+
+@keyframes floatHeart {
+  0% { transform: translateX(var(--x, 0px)) translateY(0) scale(0.9); opacity: 1; }
+  30% { transform: translateX(calc(var(--x, 0px) + 20px)) translateY(-20vh) scale(1); opacity: 1; }
+  100% { transform: translateX(calc(var(--x, 0px) - 40px)) translateY(-120vh) scale(1.05); opacity: 0; }
+}
+
+/* Falling heart icons (top -> bottom) */
+.falling-heart {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10vh);
+  font-size: 20px;
+  color: #ff8fb3;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 4px 12px rgba(255,120,170,0.15);
+  animation: fallHeart 4200ms linear forwards;
+}
+
+@keyframes fallHeart {
+  0% { transform: translateX(calc(-50% + var(--x,0px))) translateY(-12vh) scale(0.9); opacity: 1; }
+  100% { transform: translateX(calc(-50% + var(--x,0px))) translateY(110vh) scale(1.0); opacity: 0; }
+}
+
+@keyframes fallDown {
+  /* slow initial start (0->20%), then steady descent (20->100%) */
+  0% {
+    transform: translateX(calc(-50% + var(--x, 0px))) translateY(-12vh) scale(0.98);
+    opacity: 1;
+  }
+  20% {
+    transform: translateX(calc(-50% + var(--x, 0px))) translateY(0vh) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(-50% + var(--x, 0px))) translateY(110vh) scale(0.94);
+    opacity: 0;
+  }
+}
